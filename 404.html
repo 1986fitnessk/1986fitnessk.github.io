@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페이지 안내 | 1986피트니스 원흥점</title>
+<style>body{margin:12vh 8%;font:17px/1.7 system-ui;color:#202020}a{color:#942814}</style></head>
+<body><p>1986 FITNESS　원흥점</p><p id="message">요청하신 페이지를 찾을 수 없습니다.</p>
+<a href="https://wonheung-landing.pages.dev/">센터 소개</a>　<a id="team" href="https://wonheung-trainers.pages.dev/">트레이너 소개</a>
+<script>
+const parts=location.pathname.replace(/\/index\.html$/,'').split('/').filter(Boolean);
+const target=new Map([['chae-jihoon-renewal','jihun'],['han-seulgi-renewal','seulgi'],['jaehyun-renewal','jaehyun']]).get(parts[1]);
+if(parts.length===2 && parts[0].endsWith('-renewal') && target){
+ const link=document.getElementById('team');
+ link.href+=target;
+ document.getElementById('message').textContent='현재 트레이너 소개로 이동합니다.';
+ location.replace(link.href+location.search+location.hash);
+}
+</script></body></html>
